@@ -1,0 +1,151 @@
+
+import { ChemicalElement, ElementCategory } from './types';
+
+// Helper to create element objects to keep file size reasonable
+const createEl = (
+  num: number, sym: string, cn: string, en: string, mass: string, 
+  cat: ElementCategory, grp: number, prd: number, x: number, y: number, 
+  conf: string, sum: string, formulas: string
+): ChemicalElement => ({
+  number: num, symbol: sym, nameCN: cn, nameEN: en, atomicMass: mass,
+  category: cat, group: grp, period: prd, xpos: x, ypos: y,
+  electronConfig: conf, summary: sum, commonFormulas: formulas
+});
+
+export const ELEMENTS: ChemicalElement[] = [
+  // Period 1
+  createEl(1, 'H', '氢', 'Hydrogen', '1.008', ElementCategory.Nonmetal, 1, 1, 1, 1, '1s¹', '宇宙中最丰富的元素，轻且易燃。', 'H₂O (水), NH₃ (氨), CH₄ (甲烷), HCl (盐酸)'),
+  createEl(2, 'He', '氦', 'Helium', '4.0026', ElementCategory.NobleGas, 18, 1, 18, 1, '1s²', '惰性气体，用于气球和深海潜水。', '无 (化学性质极不活泼)'),
+
+  // Period 2
+  createEl(3, 'Li', '锂', 'Lithium', '6.94', ElementCategory.AlkaliMetal, 1, 2, 1, 2, '[He] 2s¹', '最轻的金属，用于电池。', 'Li₂CO₃ (碳酸锂), LiCoO₂ (钴酸锂), LiOH (氢氧化锂)'),
+  createEl(4, 'Be', '铍', 'Beryllium', '9.0122', ElementCategory.AlkalineEarthMetal, 2, 2, 2, 2, '[He] 2s²', '坚硬轻质金属，用于航空航天。', 'BeCl₂ (氯化铍), BeO (氧化铍)'),
+  createEl(5, 'B', '硼', 'Boron', '10.81', ElementCategory.Metalloid, 13, 2, 13, 2, '[He] 2s² 2p¹', '用于硼砂和耐热玻璃。', 'H₃BO₃ (硼酸), Na₂B₄O₇ (硼砂)'),
+  createEl(6, 'C', '碳', 'Carbon', '12.011', ElementCategory.Nonmetal, 14, 2, 14, 2, '[He] 2s² 2p²', '生命的基础元素，存在于钻石和石墨中。', 'CO₂ (二氧化碳), CH₄ (甲烷), C₆H₁₂O₆ (葡萄糖)'),
+  createEl(7, 'N', '氮', 'Nitrogen', '14.007', ElementCategory.Nonmetal, 15, 2, 15, 2, '[He] 2s² 2p³', '空气的主要成分，对植物生长至关重要。', 'NH₃ (氨气), HNO₃ (硝酸), NO₂ (二氧化氮)'),
+  createEl(8, 'O', '氧', 'Oxygen', '15.999', ElementCategory.Nonmetal, 16, 2, 16, 2, '[He] 2s² 2p⁴', '生命呼吸所需，地壳中含量最丰富。', 'H₂O (水), CO₂ (二氧化碳), O₃ (臭氧)'),
+  createEl(9, 'F', '氟', 'Fluorine', '18.998', ElementCategory.Halogen, 17, 2, 17, 2, '[He] 2s² 2p⁵', '反应性极强，用于牙膏和特氟龙。', 'HF (氢氟酸), NaF (氟化钠), CaF₂ (萤石)'),
+  createEl(10, 'Ne', '氖', 'Neon', '20.180', ElementCategory.NobleGas, 18, 2, 18, 2, '[He] 2s² 2p⁶', '用于霓虹灯，发红光。', '无 (惰性气体)'),
+
+  // Period 3
+  createEl(11, 'Na', '钠', 'Sodium', '22.990', ElementCategory.AlkaliMetal, 1, 3, 1, 3, '[Ne] 3s¹', '食盐的主要成分，反应性强。', 'NaCl (氯化钠), NaOH (氢氧化钠), Na₂CO₃ (纯碱)'),
+  createEl(12, 'Mg', '镁', 'Magnesium', '24.305', ElementCategory.AlkalineEarthMetal, 2, 3, 2, 3, '[Ne] 3s²', '轻质金属，燃烧发出强白光。', 'MgO (氧化镁), MgCl₂ (氯化镁), Mg(OH)₂ (氢氧化镁)'),
+  createEl(13, 'Al', '铝', 'Aluminium', '26.982', ElementCategory.PostTransitionMetal, 13, 3, 13, 3, '[Ne] 3s² 3p¹', '最丰富的金属元素，用于包装和建筑。', 'Al₂O₃ (氧化铝), AlCl₃ (氯化铝), KAl(SO₄)₂ (明矾)'),
+  createEl(14, 'Si', '硅', 'Silicon', '28.085', ElementCategory.Metalloid, 14, 3, 14, 3, '[Ne] 3s² 3p²', '半导体工业的基础。', 'SiO₂ (二氧化硅), H₂SiO₃ (硅酸), SiC (碳化硅)'),
+  createEl(15, 'P', '磷', 'Phosphorus', '30.974', ElementCategory.Nonmetal, 15, 3, 15, 3, '[Ne] 3s² 3p³', '存在于骨骼和DNA中，用于火柴。', 'P₂O₅ (五氧化二磷), H₃PO₄ (磷酸)'),
+  createEl(16, 'S', '硫', 'Sulfur', '32.06', ElementCategory.Nonmetal, 16, 3, 16, 3, '[Ne] 3s² 3p⁴', '黄色固体，用于火药和硫酸。', 'H₂SO₄ (硫酸), SO₂ (二氧化硫), H₂S (硫化氢)'),
+  createEl(17, 'Cl', '氯', 'Chlorine', '35.45', ElementCategory.Halogen, 17, 3, 17, 3, '[Ne] 3s² 3p⁵', '用于消毒和泳池清洁。', 'HCl (盐酸), NaCl (食盐), NaClO (次氯酸钠)'),
+  createEl(18, 'Ar', '氩', 'Argon', '39.948', ElementCategory.NobleGas, 18, 3, 18, 3, '[Ne] 3s² 3p⁶', '用于灯泡填充和焊接保护。', '无 (惰性气体)'),
+
+  // Period 4
+  createEl(19, 'K', '钾', 'Potassium', '39.098', ElementCategory.AlkaliMetal, 1, 4, 1, 4, '[Ar] 4s¹', '对神经功能至关重要，存在于香蕉中。', 'KCl (氯化钾), KOH (氢氧化钾), KNO₃ (硝酸钾)'),
+  createEl(20, 'Ca', '钙', 'Calcium', '40.078', ElementCategory.AlkalineEarthMetal, 2, 4, 2, 4, '[Ar] 4s²', '骨骼和牙齿的主要成分。', 'CaCO₃ (碳酸钙), CaO (生石灰), Ca(OH)₂ (熟石灰)'),
+  createEl(21, 'Sc', '钪', 'Scandium', '44.956', ElementCategory.TransitionMetal, 3, 4, 3, 4, '[Ar] 3d¹ 4s²', '用于铝合金，增强强度。', 'Sc₂O₃ (氧化钪)'),
+  createEl(22, 'Ti', '钛', 'Titanium', '47.867', ElementCategory.TransitionMetal, 4, 4, 4, 4, '[Ar] 3d² 4s²', '坚固且耐腐蚀，用于植入物和航空。', 'TiO₂ (二氧化钛), TiCl₄ (四氯化钛)'),
+  createEl(23, 'V', '钒', 'Vanadium', '50.942', ElementCategory.TransitionMetal, 5, 4, 5, 4, '[Ar] 3d³ 4s²', '用于强化钢材。', 'V₂O₅ (五氧化二钒)'),
+  createEl(24, 'Cr', '铬', 'Chromium', '51.996', ElementCategory.TransitionMetal, 6, 4, 6, 4, '[Ar] 3d⁵ 4s¹', '用于不锈钢和镀铬，闪亮且坚硬。', 'Cr₂O₃ (三氧化二铬), K₂Cr₂O₇ (重铬酸钾)'),
+  createEl(25, 'Mn', '锰', 'Manganese', '54.938', ElementCategory.TransitionMetal, 7, 4, 7, 4, '[Ar] 3d⁵ 4s²', '用于钢铁生产和电池。', 'MnO₂ (二氧化锰), KMnO₄ (高锰酸钾)'),
+  createEl(26, 'Fe', '铁', 'Iron', '55.845', ElementCategory.TransitionMetal, 8, 4, 8, 4, '[Ar] 3d⁶ 4s²', '现代文明的骨架，血液中携带氧气。', 'Fe₂O₃ (氧化铁), Fe₃O₄ (磁铁矿), FeSO₄ (硫酸亚铁)'),
+  createEl(27, 'Co', '钴', 'Cobalt', '58.933', ElementCategory.TransitionMetal, 9, 4, 9, 4, '[Ar] 3d⁷ 4s²', '用于蓝色颜料和磁铁。', 'CoCl₂ (氯化钴), LiCoO₂ (钴酸锂)'),
+  createEl(28, 'Ni', '镍', 'Nickel', '58.693', ElementCategory.TransitionMetal, 10, 4, 10, 4, '[Ar] 3d⁸ 4s²', '用于硬币和不锈钢。', 'NiSO₄ (硫酸镍), NiCl₂ (氯化镍)'),
+  createEl(29, 'Cu', '铜', 'Copper', '63.546', ElementCategory.TransitionMetal, 11, 4, 11, 4, '[Ar] 3d¹⁰ 4s¹', '优良的导电体，用于电线。', 'CuO (氧化铜), CuSO₄ (胆矾)'),
+  createEl(30, 'Zn', '锌', 'Zinc', '65.38', ElementCategory.TransitionMetal, 12, 4, 12, 4, '[Ar] 3d¹⁰ 4s²', '用于镀锌防锈和黄铜。', 'ZnO (氧化锌), ZnSO₄ (硫酸锌)'),
+  createEl(31, 'Ga', '镓', 'Gallium', '69.723', ElementCategory.PostTransitionMetal, 13, 4, 13, 4, '[Ar] 3d¹⁰ 4s² 4p¹', '熔点低，在手中会融化的金属。', 'GaAs (砷化镓), GaN (氮化镓)'),
+  createEl(32, 'Ge', '锗', 'Germanium', '72.630', ElementCategory.Metalloid, 14, 4, 14, 4, '[Ar] 3d¹⁰ 4s² 4p²', '早期晶体管材料，用于光纤。', 'GeO₂ (二氧化锗)'),
+  createEl(33, 'As', '砷', 'Arsenic', '74.922', ElementCategory.Metalloid, 15, 4, 15, 4, '[Ar] 3d¹⁰ 4s² 4p³', '著名毒药，也用于半导体。', 'As₂O₃ (三氧化二砷), GaAs (砷化镓)'),
+  createEl(34, 'Se', '硒', 'Selenium', '78.971', ElementCategory.Nonmetal, 16, 4, 16, 4, '[Ar] 3d¹⁰ 4s² 4p⁴', '用于复印机和去屑洗发水。', 'H₂Se (硒化氢), SeO₂ (二氧化硒)'),
+  createEl(35, 'Br', '溴', 'Bromine', '79.904', ElementCategory.Halogen, 17, 4, 17, 4, '[Ar] 3d¹⁰ 4s² 4p⁵', '常温下为液体的非金属，红棕色。', 'HBr (氢溴酸), AgBr (溴化银), NaBr (溴化钠)'),
+  createEl(36, 'Kr', '氪', 'Krypton', '83.798', ElementCategory.NobleGas, 18, 4, 18, 4, '[Ar] 3d¹⁰ 4s² 4p⁶', '用于闪光灯和激光。', 'KrF₂ (二氟化氪)'),
+
+  // Period 5
+  createEl(37, 'Rb', '铷', 'Rubidium', '85.468', ElementCategory.AlkaliMetal, 1, 5, 1, 5, '[Kr] 5s¹', '用于原子钟和烟花。', 'RbCl (氯化铷)'),
+  createEl(38, 'Sr', '锶', 'Strontium', '87.62', ElementCategory.AlkalineEarthMetal, 2, 5, 2, 5, '[Kr] 5s²', '用于红色烟花和信号弹。', 'SrCO₃ (碳酸锶)'),
+  createEl(39, 'Y', '钇', 'Yttrium', '88.906', ElementCategory.TransitionMetal, 3, 5, 3, 5, '[Kr] 4d¹ 5s²', '用于LED和超导体。', 'Y₂O₃ (氧化钇)'),
+  createEl(40, 'Zr', '锆', 'Zirconium', '91.224', ElementCategory.TransitionMetal, 4, 5, 4, 5, '[Kr] 4d² 5s²', '类似钻石的宝石，用于核反应堆。', 'ZrO₂ (氧化锆)'),
+  createEl(41, 'Nb', '铌', 'Niobium', '92.906', ElementCategory.TransitionMetal, 5, 5, 5, 5, '[Kr] 4d⁴ 5s¹', '用于超导磁体和低过敏性珠宝。', 'Nb₂O₅ (五氧化二铌)'),
+  createEl(42, 'Mo', '钼', 'Molybdenum', '95.95', ElementCategory.TransitionMetal, 6, 5, 6, 5, '[Kr] 4d⁵ 5s¹', '高熔点，用于润滑剂和钢合金。', 'MoS₂ (二硫化钼)'),
+  createEl(43, 'Tc', '锝', 'Technetium', '(98)', ElementCategory.TransitionMetal, 7, 5, 7, 5, '[Kr] 4d⁵ 5s²', '第一个人工合成元素，用于医学成像。', 'KTcO₄ (高锝酸钾)'),
+  createEl(44, 'Ru', '钌', 'Ruthenium', '101.07', ElementCategory.TransitionMetal, 8, 5, 8, 5, '[Kr] 4d⁷ 5s¹', '用于电触点和太阳能电池。', 'RuO₂ (二氧化钌)'),
+  createEl(45, 'Rh', '铑', 'Rhodium', '102.91', ElementCategory.TransitionMetal, 9, 5, 9, 5, '[Kr] 4d⁸ 5s¹', '极昂贵的金属，用于催化转换器。', 'RhCl₃ (氯化铑)'),
+  createEl(46, 'Pd', '钯', 'Palladium', '106.42', ElementCategory.TransitionMetal, 10, 5, 10, 5, '[Kr] 4d¹⁰', '用于催化转换器和燃料电池。', 'PdCl₂ (氯化钯)'),
+  createEl(47, 'Ag', '银', 'Silver', '107.87', ElementCategory.TransitionMetal, 11, 5, 11, 5, '[Kr] 4d¹⁰ 5s¹', '导电性最强，用于珠宝和电子。', 'AgNO₃ (硝酸银), AgCl (氯化银)'),
+  createEl(48, 'Cd', '镉', 'Cadmium', '112.41', ElementCategory.TransitionMetal, 12, 5, 12, 5, '[Kr] 4d¹⁰ 5s²', '有毒，曾用于电池和颜料。', 'CdS (硫化镉)'),
+  createEl(49, 'In', '铟', 'Indium', '114.82', ElementCategory.PostTransitionMetal, 13, 5, 13, 5, '[Kr] 4d¹⁰ 5s² 5p¹', '用于触摸屏（ITO）。', 'In₂O₃ (氧化铟)'),
+  createEl(50, 'Sn', '锡', 'Tin', '118.71', ElementCategory.PostTransitionMetal, 14, 5, 14, 5, '[Kr] 4d¹⁰ 5s² 5p²', '用于焊接和镀锡罐头。', 'SnCl₂ (氯化亚锡), SnO₂ (二氧化锡)'),
+  createEl(51, 'Sb', '锑', 'Antimony', '121.76', ElementCategory.Metalloid, 15, 5, 15, 5, '[Kr] 4d¹⁰ 5s² 5p³', '用于铅蓄电池和阻燃剂。', 'Sb₂O₃ (三氧化二锑)'),
+  createEl(52, 'Te', '碲', 'Tellurium', '127.60', ElementCategory.Metalloid, 16, 5, 16, 5, '[Kr] 4d¹⁰ 5s² 5p⁴', '用于太阳能电池板和合金。', 'CdTe (碲化镉)'),
+  createEl(53, 'I', '碘', 'Iodine', '126.90', ElementCategory.Halogen, 17, 5, 17, 5, '[Kr] 4d¹⁰ 5s² 5p⁵', '甲状腺必需元素，消毒剂。', 'KI (碘化钾), I₂ (碘单质)'),
+  createEl(54, 'Xe', '氙', 'Xenon', '131.29', ElementCategory.NobleGas, 18, 5, 18, 5, '[Kr] 4d¹⁰ 5s² 5p⁶', '用于强力闪光灯和离子推进器。', 'XeF₄ (四氟化氙)'),
+
+  // Period 6
+  createEl(55, 'Cs', '铯', 'Cesium', '132.91', ElementCategory.AlkaliMetal, 1, 6, 1, 6, '[Xe] 6s¹', '用于最精确的原子钟。', 'CsCl (氯化铯)'),
+  createEl(56, 'Ba', '钡', 'Barium', '137.33', ElementCategory.AlkalineEarthMetal, 2, 6, 2, 6, '[Xe] 6s²', '用于医学成像（钡餐）和烟花。', 'BaSO₄ (硫酸钡)'),
+  // Lanthanides (57-71)
+  createEl(57, 'La', '镧', 'Lanthanum', '138.91', ElementCategory.Lanthanide, 3, 6, 4, 9, '[Xe] 5d¹ 6s²', '混合动力汽车电池材料。', 'La₂O₃ (氧化镧)'),
+  createEl(58, 'Ce', '铈', 'Cerium', '140.12', ElementCategory.Lanthanide, 3, 6, 5, 9, '[Xe] 4f¹ 5d¹ 6s²', '打火石的主要成分。', 'CeO₂ (二氧化铈)'),
+  createEl(59, 'Pr', '镨', 'Praseodymium', '140.91', ElementCategory.Lanthanide, 3, 6, 6, 9, '[Xe] 4f³ 6s²', '用于护目镜和磁铁。', 'Pr₆O₁₁ (十一氧化六镨)'),
+  createEl(60, 'Nd', '钕', 'Neodymium', '144.24', ElementCategory.Lanthanide, 3, 6, 7, 9, '[Xe] 4f⁴ 6s²', '用于最强力的永磁铁。', 'Nd₂Fe₁₄B (钕磁铁)'),
+  createEl(61, 'Pm', '钷', 'Promethium', '(145)', ElementCategory.Lanthanide, 3, 6, 8, 9, '[Xe] 4f⁵ 6s²', '放射性，用于夜光漆。', 'PmCl₃ (氯化钷)'),
+  createEl(62, 'Sm', '钐', 'Samarium', '150.36', ElementCategory.Lanthanide, 3, 6, 9, 9, '[Xe] 4f⁶ 6s²', '用于磁铁和中子吸收。', 'SmCo₅ (钐钴磁铁)'),
+  createEl(63, 'Eu', '铕', 'Europium', '151.96', ElementCategory.Lanthanide, 3, 6, 10, 9, '[Xe] 4f⁷ 6s²', '用于电视屏幕的红色荧光粉。', 'Eu₂O₃ (氧化铕)'),
+  createEl(64, 'Gd', '钆', 'Gadolinium', '157.25', ElementCategory.Lanthanide, 3, 6, 11, 9, '[Xe] 4f⁷ 5d¹ 6s²', '用于MRI造影剂。', 'GdCl₃ (氯化钆)'),
+  createEl(65, 'Tb', '铽', 'Terbium', '158.93', ElementCategory.Lanthanide, 3, 6, 12, 9, '[Xe] 4f⁹ 6s²', '用于绿色荧光粉。', 'Tb₄O₇ (氧化铽)'),
+  createEl(66, 'Dy', '镝', 'Dysprosium', '162.50', ElementCategory.Lanthanide, 3, 6, 13, 9, '[Xe] 4f¹⁰ 6s²', '用于永磁体和核反应堆。', 'Dy₂O₃ (氧化镝)'),
+  createEl(67, 'Ho', '钬', 'Holmium', '164.93', ElementCategory.Lanthanide, 3, 6, 14, 9, '[Xe] 4f¹¹ 6s²', '磁性极强，用于激光。', 'Ho₂O₃ (氧化钬)'),
+  createEl(68, 'Er', '铒', 'Erbium', '167.26', ElementCategory.Lanthanide, 3, 6, 15, 9, '[Xe] 4f¹² 6s²', '用于光纤放大器和激光。', 'Er₂O₃ (氧化铒)'),
+  createEl(69, 'Tm', '铥', 'Thulium', '168.93', ElementCategory.Lanthanide, 3, 6, 16, 9, '[Xe] 4f¹³ 6s²', '最稀有的稀土元素之一。', 'Tm₂O₃ (氧化铥)'),
+  createEl(70, 'Yb', '镱', 'Ytterbium', '173.05', ElementCategory.Lanthanide, 3, 6, 17, 9, '[Xe] 4f¹⁴ 6s²', '用于不锈钢和激光。', 'Yb₂O₃ (氧化镱)'),
+  createEl(71, 'Lu', '镥', 'Lutetium', '174.97', ElementCategory.Lanthanide, 3, 6, 18, 9, '[Xe] 4f¹⁴ 5d¹ 6s²', '用于PET扫描探测器。', 'Lu₂O₃ (氧化镥)'),
+  // Period 6 Main
+  createEl(72, 'Hf', '铪', 'Hafnium', '178.49', ElementCategory.TransitionMetal, 4, 6, 4, 6, '[Xe] 4f¹⁴ 5d² 6s²', '用于核潜艇控制棒。', 'HfO₂ (氧化铪)'),
+  createEl(73, 'Ta', '钽', 'Tantalum', '180.95', ElementCategory.TransitionMetal, 5, 6, 5, 6, '[Xe] 4f¹⁴ 5d³ 6s²', '用于手机电容器。', 'Ta₂O₅ (五氧化二钽)'),
+  createEl(74, 'W', '钨', 'Tungsten', '183.84', ElementCategory.TransitionMetal, 6, 6, 6, 6, '[Xe] 4f¹⁴ 5d⁴ 6s²', '熔点最高的金属，用于灯丝。', 'WO₃ (三氧化钨)'),
+  createEl(75, 'Re', '铼', 'Rhenium', '186.21', ElementCategory.TransitionMetal, 7, 6, 7, 6, '[Xe] 4f¹⁴ 5d⁵ 6s²', '用于喷气发动机的高温合金。', 'ReO₃ (三氧化铼)'),
+  createEl(76, 'Os', '锇', 'Osmium', '190.23', ElementCategory.TransitionMetal, 8, 6, 8, 6, '[Xe] 4f¹⁴ 5d⁶ 6s²', '密度最大的元素，用于笔尖。', 'OsO₄ (四氧化锇)'),
+  createEl(77, 'Ir', '铱', 'Iridium', '192.22', ElementCategory.TransitionMetal, 9, 6, 9, 6, '[Xe] 4f¹⁴ 5d⁷ 6s²', '耐腐蚀性最强，用于标准米尺。', 'IrCl₃ (三氯化铱)'),
+  createEl(78, 'Pt', '铂', 'Platinum', '195.08', ElementCategory.TransitionMetal, 10, 6, 10, 6, '[Xe] 4f¹⁴ 5d⁹ 6s¹', '贵金属，用于催化剂和珠宝。', 'H₂PtCl₆ (氯铂酸)'),
+  createEl(79, 'Au', '金', 'Gold', '196.97', ElementCategory.TransitionMetal, 11, 6, 11, 6, '[Xe] 4f¹⁴ 5d¹⁰ 6s¹', '珍贵的软金属，用于货币和电子。', 'HAuCl₄ (氯金酸)'),
+  createEl(80, 'Hg', '汞', 'Mercury', '200.59', ElementCategory.TransitionMetal, 12, 6, 12, 6, '[Xe] 4f¹⁴ 5d¹⁰ 6s²', '常温下液态金属，剧毒。', 'HgO (氧化汞), HgS (朱砂)'),
+  createEl(81, 'Tl', '铊', 'Thallium', '204.38', ElementCategory.PostTransitionMetal, 13, 6, 13, 6, '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p¹', '剧毒，曾用于鼠药。', 'Tl₂SO₄ (硫酸铊)'),
+  createEl(82, 'Pb', '铅', 'Lead', '207.2', ElementCategory.PostTransitionMetal, 14, 6, 14, 6, '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p²', '重金属，用于电池和辐射屏蔽。', 'PbO (氧化铅)'),
+  createEl(83, 'Bi', '铋', 'Bismuth', '208.98', ElementCategory.PostTransitionMetal, 15, 6, 15, 6, '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p³', '用于胃药和防火喷淋头。', 'Bi₂O₃ (氧化铋)'),
+  createEl(84, 'Po', '钋', 'Polonium', '(209)', ElementCategory.PostTransitionMetal, 16, 6, 16, 6, '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁴', '居里夫人发现的放射性元素。', 'PoO₂ (二氧化钋)'),
+  createEl(85, 'At', '砹', 'Astatine', '(210)', ElementCategory.Halogen, 17, 6, 17, 6, '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁵', '极稀有的放射性元素。', 'HAt (砹化氢)'),
+  createEl(86, 'Rn', '氡', 'Radon', '(222)', ElementCategory.NobleGas, 18, 6, 18, 6, '[Xe] 4f¹⁴ 5d¹⁰ 6s² 6p⁶', '放射性气体，由地壳衰变产生。', 'RnF₂ (二氟化氡)'),
+
+  // Period 7
+  createEl(87, 'Fr', '钫', 'Francium', '(223)', ElementCategory.AlkaliMetal, 1, 7, 1, 7, '[Rn] 7s¹', '极不稳定的放射性碱金属。', 'FrCl (氯化钫)'),
+  createEl(88, 'Ra', '镭', 'Radium', '(226)', ElementCategory.AlkalineEarthMetal, 2, 7, 2, 7, '[Rn] 7s²', '曾用于发光手表，放射性强。', 'RaCl₂ (氯化镭)'),
+  // Actinides (89-103)
+  createEl(89, 'Ac', '锕', 'Actinium', '(227)', ElementCategory.Actinide, 3, 7, 4, 10, '[Rn] 6d¹ 7s²', '放射性，发蓝光。', 'Ac₂O₃ (氧化锕)'),
+  createEl(90, 'Th', '钍', 'Thorium', '232.04', ElementCategory.Actinide, 3, 7, 5, 10, '[Rn] 6d² 7s²', '潜在的核燃料来源。', 'ThO₂ (二氧化钍)'),
+  createEl(91, 'Pa', '镤', 'Protactinium', '231.04', ElementCategory.Actinide, 3, 7, 6, 10, '[Rn] 5f² 6d¹ 7s²', '稀有放射性元素。', 'Pa₂O₅ (五氧化二镤)'),
+  createEl(92, 'U', '铀', 'Uranium', '238.03', ElementCategory.Actinide, 3, 7, 7, 10, '[Rn] 5f³ 6d¹ 7s²', '主要的核能燃料。', 'UO₂ (二氧化铀), UF₆ (六氟化铀)'),
+  createEl(93, 'Np', '镎', 'Neptunium', '(237)', ElementCategory.Actinide, 3, 7, 8, 10, '[Rn] 5f⁴ 6d¹ 7s²', '核反应堆的副产物。', 'NpO₂ (二氧化镎)'),
+  createEl(94, 'Pu', '钚', 'Plutonium', '(244)', ElementCategory.Actinide, 3, 7, 9, 10, '[Rn] 5f⁶ 7s²', '用于核武器和空间探测器能源。', 'PuO₂ (二氧化钚)'),
+  createEl(95, 'Am', '镅', 'Americium', '(243)', ElementCategory.Actinide, 3, 7, 10, 10, '[Rn] 5f⁷ 7s²', '用于家用烟雾探测器。', 'AmO₂ (二氧化镅)'),
+  createEl(96, 'Cm', '锔', 'Curium', '(247)', ElementCategory.Actinide, 3, 7, 11, 10, '[Rn] 5f⁷ 6d¹ 7s²', '以居里夫妇命名，放射性强。', 'Cm₂O₃ (氧化锔)'),
+  createEl(97, 'Bk', '锫', 'Berkelium', '(247)', ElementCategory.Actinide, 3, 7, 12, 10, '[Rn] 5f⁹ 7s²', '在伯克利合成。', 'BkCl₃ (氯化锫)'),
+  createEl(98, 'Cf', '锎', 'Californium', '(251)', ElementCategory.Actinide, 3, 7, 13, 10, '[Rn] 5f¹⁰ 7s²', '极昂贵，用于中子源。', 'Cf₂O₃ (氧化锎)'),
+  createEl(99, 'Es', '锿', 'Einsteinium', '(252)', ElementCategory.Actinide, 3, 7, 14, 10, '[Rn] 5f¹¹ 7s²', '以爱因斯坦命名。', 'EsCl₃ (氯化锿)'),
+  createEl(100, 'Fm', '镄', 'Fermium', '(257)', ElementCategory.Actinide, 3, 7, 15, 10, '[Rn] 5f¹² 7s²', '以费米命名。', '未知'),
+  createEl(101, 'Md', '钔', 'Mendelevium', '(258)', ElementCategory.Actinide, 3, 7, 16, 10, '[Rn] 5f¹³ 7s²', '以门捷列夫命名。', '未知'),
+  createEl(102, 'No', '锘', 'Nobelium', '(259)', ElementCategory.Actinide, 3, 7, 17, 10, '[Rn] 5f¹⁴ 7s²', '以诺贝尔命名。', '未知'),
+  createEl(103, 'Lr', '铹', 'Lawrencium', '(262)', ElementCategory.Actinide, 3, 7, 18, 10, '[Rn] 5f¹⁴ 7s² 7p¹', '锕系的最后一个元素。', '未知'),
+  // Period 7 Main
+  createEl(104, 'Rf', '𬬻', 'Rutherfordium', '(267)', ElementCategory.TransitionMetal, 4, 7, 4, 7, '[Rn] 5f¹⁴ 6d² 7s²', '人工合成超重元素。', '未知'),
+  createEl(105, 'Db', '𬭊', 'Dubnium', '(268)', ElementCategory.TransitionMetal, 5, 7, 5, 7, '[Rn] 5f¹⁴ 6d³ 7s²', '以俄罗斯杜布纳命名。', '未知'),
+  createEl(106, 'Sg', '𬭳', 'Seaborgium', '(271)', ElementCategory.TransitionMetal, 6, 7, 6, 7, '[Rn] 5f¹⁴ 6d⁴ 7s²', '以西博格命名。', 'SgO₂Cl₂ (理论预测)'),
+  createEl(107, 'Bh', '𬭛', 'Bohrium', '(272)', ElementCategory.TransitionMetal, 7, 7, 7, 7, '[Rn] 5f¹⁴ 6d⁵ 7s²', '以玻尔命名。', 'BhO₃Cl (理论预测)'),
+  createEl(108, 'Hs', '𬭶', 'Hassium', '(270)', ElementCategory.TransitionMetal, 8, 7, 8, 7, '[Rn] 5f¹⁴ 6d⁶ 7s²', '以黑森州命名。', 'HsO₄ (四氧化𬭶)'),
+  createEl(109, 'Mt', '鿏', 'Meitnerium', '(276)', ElementCategory.TransitionMetal, 9, 7, 9, 7, '[Rn] 5f¹⁴ 6d⁷ 7s²', '以迈特纳命名。', '未知'),
+  createEl(110, 'Ds', '𫟼', 'Darmstadtium', '(281)', ElementCategory.TransitionMetal, 10, 7, 10, 7, '[Rn] 5f¹⁴ 6d⁹ 7s¹', '以达姆施塔特命名。', '未知'),
+  createEl(111, 'Rg', '𬬭', 'Roentgenium', '(280)', ElementCategory.TransitionMetal, 11, 7, 11, 7, '[Rn] 5f¹⁴ 6d¹⁰ 7s¹', '以伦琴命名。', '未知'),
+  createEl(112, 'Cn', '鎶', 'Copernicium', '(285)', ElementCategory.TransitionMetal, 12, 7, 12, 7, '[Rn] 5f¹⁴ 6d¹⁰ 7s²', '以哥白尼命名。', 'CnSe (理论预测)'),
+  createEl(113, 'Nh', '鉨', 'Nihonium', '(284)', ElementCategory.PostTransitionMetal, 13, 7, 13, 7, '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p¹', '第一个在亚洲发现的元素。', 'NhOH (理论预测)'),
+  createEl(114, 'Fl', '𫓧', 'Flerovium', '(289)', ElementCategory.PostTransitionMetal, 14, 7, 14, 7, '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p²', '以弗廖罗夫实验室命名。', 'FlO₂ (理论预测)'),
+  createEl(115, 'Mc', '镆', 'Moscovium', '(288)', ElementCategory.PostTransitionMetal, 15, 7, 15, 7, '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p³', '以莫斯科命名。', 'McCl (理论预测)'),
+  createEl(116, 'Lv', '𫟷', 'Livermorium', '(293)', ElementCategory.PostTransitionMetal, 16, 7, 16, 7, '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁴', '以利弗莫尔实验室命名。', 'LvH₂ (理论预测)'),
+  createEl(117, 'Ts', '鿬', 'Tennessine', '(294)', ElementCategory.Halogen, 17, 7, 17, 7, '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁵', '以田纳西州命名。', 'TsF₃ (理论预测)'),
+  createEl(118, 'Og', '鿫', 'Oganesson', '(294)', ElementCategory.NobleGas, 18, 7, 18, 7, '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶', '原子序数最大的元素。', 'OgF₄ (理论预测)'),
+];
